@@ -1,0 +1,32 @@
+{
+  "enabledPlugins": {
+    "hallmark@voltcore-stack": true,
+    "unslop@voltcore-stack": true,
+    "hairline@voltcore-stack": true,
+    "astryx@voltcore-stack": true,
+    "21st@voltcore-stack": true,
+    "egm@voltcore-stack": true,
+    "agent-reach@voltcore-stack": true,
+    "strix@voltcore-stack": false,
+    "linkedin-skills@voltcore-stack": false,
+    "paid-ads@voltcore-stack": true,
+    "hand-raisers@voltcore-stack": true,
+    "competitive-ads-extractor@voltcore-stack": true,
+    "replica-skill@voltcore-stack": false,
+    "watermarks-remover@voltcore-stack": false,
+    "identity-eraser@voltcore-stack": false,
+    "geo-sleuth@voltcore-stack": false,
+    "automation-recommender@voltcore-stack": true,
+    "seo-suite@voltcore-stack": false,
+    "geo-seo@voltcore-stack": true
+  },
+  "extraKnownMarketplaces": {
+    "voltcore-stack": {
+      "source": {
+        "source": "directory",
+        "path": "."
+      }
+    }
+  }
+}
+

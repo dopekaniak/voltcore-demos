@@ -2,7 +2,7 @@
 
 ## 1. Agentic Memory & Context Protocol
 - On every session start, read `./about_me.md` to align with the operator's active business units, tech stack, and preferences.
-- Whenever the operator shares new business decisions, API keys/endpoints, or workflow preferences, automatically append them to `./about_me.md` or `./memory/changelog.md`.
+- Whenever the operator shares new business decisions, API endpoints, or workflow preferences, automatically append them to `./about_me.md` or `./memory/changelog.md`. For API keys, record the name only; the value goes in `.env`.
 - Keep microservices strictly isolated: never mix Lead Generation logic, Inbox Triage logic, and Quant Trading logic in the same script or directory.
 
 ## 2. Coding & Architecture Standards
@@ -31,6 +31,20 @@
   20. Test backup restoration
 
 ## 3. Installed Skills & Tool Routing
-- **Paid Media Audits:** Use the `claude-ads` skill (`/ads start`, `/ads audit`, `/ads meta`, `/ads google`, `/ads tiktok`).
+- **Paid Media Audits:** Use the `paid-ads` plugin (Claude Ads): `/paid-ads:ads audit`, or a platform skill such as `/paid-ads:ads-google`.
 - **Programmatic Video Rendering:** Use `hyperframes` skills (`/hyperframes`) to build deterministic MP4 videos from HTML/CSS.
 - **Anti-Detect Scraping:** Prefer `Camoufox` + Playwright for lead scraping to prevent anti-bot blocks.
+
+### Plugin stack (`voltcore-stack`)
+The catalog is `.claude-plugin/marketplace.json`; every plugin is locked to a reviewed commit. Set up a new machine with `./scripts/install_video_stack.sh`.
+
+On by default:
+- **Client demo sites:** `hallmark` for the first design, `unslop` for the final pass. Use `21st` or `astryx` only in React projects, and `hairline` for interactive line figures.
+- **AI-search audits:** `geo-seo`.
+- **Lead research:** `hand-raisers` for people asking for a service, `competitive-ads-extractor` for competitor ads, `agent-reach` for social and video pages that normal fetching can't read.
+- **Designs that are costly to get wrong:** `egm` reviews the design doc with fresh agents before code is written. Only the operator can start it, so suggest they type `/egm:egm`.
+- **Claude Code setup advice:** the `automation-recommender` plugin, whose skill is `claude-code-setup:claude-automation-recommender`.
+
+Off by default to keep sessions lean. When a task needs one, suggest `claude plugin install <name>@voltcore-stack --scope project`: `seo-suite` (full site SEO), `linkedin-skills`, `replica-skill`, `strix` (pentests, only on apps the operator owns), `watermarks-remover`, `identity-eraser`, `geo-sleuth`.
+
+**Outreach:** Sellbird runs as its own local app. Keep its autopilot off: the operator approves every email before it is sent.

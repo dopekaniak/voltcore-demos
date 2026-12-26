@@ -1,0 +1,207 @@
+{
+  "name": "voltcore-stack",
+  "owner": {
+    "name": "VoltCore"
+  },
+  "description": "Third-party plugins, each locked to a reviewed commit",
+  "plugins": [
+    {
+      "name": "hallmark",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/Nutlope/hallmark.git",
+        "path": "skills",
+        "sha": "04977e15f3dfd6ee4b74c887dac3eb52665d6c92"
+      },
+      "description": "Design skill with themes; first pass on any new page",
+      "strict": false,
+      "skills": [
+        "./hallmark"
+      ]
+    },
+    {
+      "name": "unslop",
+      "source": {
+        "source": "github",
+        "repo": "heydamir/unslop",
+        "sha": "7b01aa91a3f0074dadc00d6d4b3d098ab12dcbfd"
+      },
+      "description": "Finds and rebuilds AI-looking UI; final design pass"
+    },
+    {
+      "name": "hairline",
+      "source": {
+        "source": "github",
+        "repo": "lucasmarkes/hairline",
+        "sha": "034f4bf9902c6adcf3cf39d82f85e6010cb4e094"
+      },
+      "description": "Isometric line figures that react to the cursor",
+      "strict": false
+    },
+    {
+      "name": "astryx",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/meta/astryx.git",
+        "path": "plugins/astryx",
+        "sha": "3d150c6e6aa0d2b1cdf84c63d0f018ea58153600"
+      },
+      "description": "Meta's React design system"
+    },
+    {
+      "name": "21st",
+      "source": {
+        "source": "github",
+        "repo": "21st-dev/magic-mcp",
+        "sha": "d64bbc3047ffab8e35991da70fbccb271f5d9b34"
+      },
+      "description": "21st.dev component library and MCP (needs a 21st.dev login)"
+    },
+    {
+      "name": "automation-recommender",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/anthropics/claude-plugins-official.git",
+        "path": "plugins/claude-code-setup",
+        "sha": "c9308d8f85c0dd11919e9c9620743e5246980241"
+      },
+      "description": "Anthropic's automation recommender"
+    },
+    {
+      "name": "egm",
+      "source": {
+        "source": "github",
+        "repo": "google/elephant-goldfish-model",
+        "sha": "b60338cdfbccfd2783ada25473513f3b2a20ac5f"
+      },
+      "description": "Design docs reviewed by fresh-context agents"
+    },
+    {
+      "name": "agent-reach",
+      "source": {
+        "source": "github",
+        "repo": "Panniantong/Agent-Reach",
+        "sha": "af15a76c4a1debb6246e5d99cef1af0535bd56e3"
+      },
+      "description": "Read-only access to social and video platforms (needs its CLI)"
+    },
+    {
+      "name": "strix",
+      "source": {
+        "source": "github",
+        "repo": "usestrix/strix",
+        "sha": "1435efc26a73d0fcf7f8f2e572c610980716d71d"
+      },
+      "description": "Pentest skills for apps you own (needs Docker, the CLI and an LLM key)",
+      "strict": false
+    },
+    {
+      "name": "linkedin-skills",
+      "source": {
+        "source": "github",
+        "repo": "sergebulaev/linkedin-skills",
+        "sha": "690673a8f3a35af334ce5b816dce40d533bad9fe"
+      },
+      "description": "LinkedIn posts, comments, replies, planning"
+    },
+    {
+      "name": "geo-seo",
+      "source": {
+        "source": "github",
+        "repo": "zubair-trabzada/geo-seo-claude",
+        "sha": "989cae01e8ebbc42a9ec798eb9e7cb423f5ec89c"
+      },
+      "description": "AI-search optimization audits",
+      "strict": false,
+      "skills": [
+        "./geo"
+      ]
+    },
+    {
+      "name": "paid-ads",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/AgriciDaniel/claude-ads.git",
+        "path": "plugins/paid-ads",
+        "sha": "c2b4bd3f2194a4d8de8b9f015d9806b0cb71f9e8"
+      },
+      "description": "Claude Ads: paid media audits across 12 platforms"
+    },
+    {
+      "name": "seo-suite",
+      "source": {
+        "source": "github",
+        "repo": "AgriciDaniel/claude-seo",
+        "sha": "63e1a5905c709e2149f0143d6c29b67892baa140"
+      },
+      "description": "Full site SEO audits"
+    },
+    {
+      "name": "hand-raisers",
+      "source": {
+        "source": "github",
+        "repo": "ToolMonsters/hand-raisers",
+        "sha": "0d11fe1f5fd44c32058e1822523440cc6547b5fd"
+      },
+      "description": "Finds people on Reddit asking for what you sell (needs Bright Data)",
+      "strict": false,
+      "skills": [
+        "./"
+      ]
+    },
+    {
+      "name": "competitive-ads-extractor",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/ComposioHQ/awesome-claude-skills.git",
+        "path": "competitive-ads-extractor",
+        "sha": "be2a406907dbc61b73e6827ded415c96139d13a2"
+      },
+      "description": "Competitor ad library analysis",
+      "strict": false,
+      "skills": [
+        "./"
+      ]
+    },
+    {
+      "name": "replica-skill",
+      "source": {
+        "source": "github",
+        "repo": "Jakeschincariol/replica-skill",
+        "sha": "77c9436fb3d18c3d58169efb8caf4fe906b0dc51"
+      },
+      "description": "Rebuild an app's functionality from recon to deploy"
+    },
+    {
+      "name": "watermarks-remover",
+      "source": {
+        "source": "github",
+        "repo": "guillaumemeyer/watermarks-remover",
+        "sha": "1f8e0f807369e5a988a92ebc3aa5f0b21cfb083a"
+      },
+      "description": "Strips AI marks and metadata from content you own"
+    },
+    {
+      "name": "identity-eraser",
+      "source": {
+        "source": "github",
+        "repo": "AKCodez/identity-eraser",
+        "sha": "539e408fd49f9266b09c70abe22e67aff4207964"
+      },
+      "description": "Data-broker opt-outs for yourself (needs Claude in Chrome)",
+      "strict": false,
+      "skills": [
+        "./"
+      ]
+    },
+    {
+      "name": "geo-sleuth",
+      "source": {
+        "source": "github",
+        "repo": "Oldcircle/geo-sleuth",
+        "sha": "4f62919e0df45241148ccdd681bf51521a644534"
+      },
+      "description": "Works out where a photo was taken"
+    }
+  ]
+}
