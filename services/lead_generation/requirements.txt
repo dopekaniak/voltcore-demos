@@ -1,0 +1,4 @@
+camoufox[geoip]
+httpx
+playwright
+python-dotenv

@@ -1,5 +1,14 @@
 # Secrets
 .env
+.env.*
+!.env.example
+
+# Browser recordings (contain cookies and tokens)
+*.har
+
+# Python
+.venv/
+__pycache__/
 
 # Cloned third-party repos (installed on demand by scripts/install_ai_stack.sh)
 repos/*

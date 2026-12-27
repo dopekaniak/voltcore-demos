@@ -1,43 +1,67 @@
 #!/usr/bin/env bash
-# Installs the verified open-source tools and Claude Code skills referenced in the AI stack.
-# Run from the workspace root: ./scripts/install_ai_stack.sh
+# Installs the open-source tools and Claude Code skills in the AI stack.
+#   ./scripts/install_ai_stack.sh                     install everything
+#   ./scripts/install_ai_stack.sh camoufox OmniRoute  install only these
+#   ./scripts/install_ai_stack.sh --list              show available names
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 REPOS="$ROOT/repos"
-mkdir -p "$REPOS"
 
-clone_if_missing() {
-  local name="$1" url="$2"
-  if [ -d "$REPOS/$name" ]; then
-    echo "skip   $name (already in repos/)"
+# name|git URL|what it is
+TOOLS="claude-ads|https://github.com/AgriciDaniel/claude-ads.git|paid media audit skill for Meta, Google, TikTok
+OmniRoute|https://github.com/diegosouzapw/OmniRoute.git|local API proxy across AI providers
+camoufox|https://github.com/daijro/camoufox.git|anti-detect browser for scrapers
+agentic-inbox|https://github.com/cloudflare/agentic-inbox.git|self-hosted Cloudflare AI email client
+LibreChat|https://github.com/LibreChat-AI/LibreChat.git|multi-model AI chat and MCP interface
+Open-Generative-AI|https://github.com/Anil-matcha/Open-Generative-AI.git|self-hosted image/video studio
+FinceptTerminal|https://github.com/Fincept-Corporation/FinceptTerminal.git|market terminal and quant research
+reverse-api-engineer|https://github.com/kalil0321/reverse-api-engineer.git|turns a website's traffic into an API client"
+
+list_tools() {
+  echo "hyperframes - HTML-to-MP4 video skill (installed with npx)"
+  echo "$TOOLS" | while IFS='|' read -r name _ about; do echo "$name - $about"; done
+}
+
+install_tool() {
+  local want="$1" url
+  if [ "$want" = hyperframes ]; then
+    npx skills add heygen-com/hyperframes </dev/null || echo "Run 'npx skills add heygen-com/hyperframes' manually."
+    return
+  fi
+  url="$(echo "$TOOLS" | awk -F'|' -v n="$want" '$1 == n { print $2 }')"
+  if [ -d "$REPOS/$want" ]; then
+    echo "skip   $want (already in repos/)"
   else
-    git clone --depth 1 "$url" "$REPOS/$name"
+    git clone --depth 1 "$url" "$REPOS/$want"
+  fi
+  if [ "$want" = claude-ads ]; then
+    echo "Inside Claude Code you can also run:"
+    echo "  /plugin marketplace add agricidaniel/claude-ads"
+    echo "  /plugin install claude-ads@ai-marketing-hub-claude-ads"
   fi
 }
 
-echo "=== Installing native Claude Code skills (HyperFrames & Claude Ads) ==="
-# 1. HyperFrames (HTML-to-MP4 AI video engine by HeyGen)
-npx skills add heygen-com/hyperframes || echo "Run 'npx skills add heygen-com/hyperframes' manually if npm requires permissions."
+if [ "${1:-}" = "--list" ]; then
+  list_tools
+  exit 0
+fi
 
-# 2. Claude Ads (paid media audit skill for Meta, Google, TikTok)
-clone_if_missing claude-ads https://github.com/AgriciDaniel/claude-ads.git
-echo "Inside Claude Code you can also run:"
-echo "  /plugin marketplace add agricidaniel/claude-ads"
-echo "  /plugin install claude-ads@ai-marketing-hub-claude-ads"
+ALL="hyperframes $(echo "$TOOLS" | cut -d'|' -f1 | tr '\n' ' ')"
+if [ $# -eq 0 ]; then
+  # Tool names contain no spaces, so splitting here is intended.
+  # shellcheck disable=SC2086
+  set -- $ALL
+fi
 
-echo "=== Cloning open-source SaaS replacement repositories into repos/ ==="
-# 3. OmniRoute (local API proxy across 290+ AI providers)
-clone_if_missing OmniRoute https://github.com/diegosouzapw/OmniRoute.git
-# 4. Camoufox (C++ fingerprint-spoofing anti-detect browser for AI scrapers)
-clone_if_missing camoufox https://github.com/daijro/camoufox.git
-# 5. Agentic Inbox (self-hosted Cloudflare AI email client)
-clone_if_missing agentic-inbox https://github.com/cloudflare/agentic-inbox.git
-# 6. LibreChat (unified multi-model AI chat & MCP interface)
-clone_if_missing LibreChat https://github.com/LibreChat-AI/LibreChat.git
-# 7. Open Generative AI (self-hosted studio for 200+ image/video/lip-sync models)
-clone_if_missing Open-Generative-AI https://github.com/Anil-matcha/Open-Generative-AI.git
-# 8. FinceptTerminal (open-source Bloomberg-style terminal & quant research)
-clone_if_missing FinceptTerminal https://github.com/Fincept-Corporation/FinceptTerminal.git
+# Check every name before installing anything.
+for name in "$@"; do
+  case " $ALL " in
+    *" $name "*) ;;
+    *) echo "Unknown tool: $name (see --list)" >&2; exit 1 ;;
+  esac
+done
 
-echo "=== All repositories are in repos/ ==="
+mkdir -p "$REPOS"
+for name in "$@"; do install_tool "$name"; done
+echo "Done. Cloned tools are in repos/."
